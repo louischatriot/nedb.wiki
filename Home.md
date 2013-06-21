@@ -14,7 +14,7 @@ npm test   // You'll need the dev dependencies to test it
 ## API
 It's a subset of MongoDB's API (the most used operations). The current API will not change, but I will add operations as they are needed. Summary of the API:  
 
-* <a href="Creating-loading-the-database">Creating/loading a database</a>
+* <a href="https://github.com/louischatriot/nedb/wiki/Creating-loading-the-database">Creating/loading a database</a>
 * <a href="#inserting-documents">Inserting documents</a>
 * <a href="#finding-documents">Finding documents</a>
 * <a href="#updating-documents">Updating documents</a>
