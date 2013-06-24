@@ -65,10 +65,9 @@ db.find({ planet: { $in: ['Earth', 'Jupiter'] }}, function (err, docs) {
   // docs contains Earth and Jupiter
 });
 
-// The same rules apply when you want to only find one document
-db.findOne({ _id: 'id1' }, function (err, doc) {
-  // doc is the document Mars
-  // If no document is found, doc is null
+// Using $exists
+db.find({ satellites: { $exists: true } }, function (err, docs) {
+  // docs contains only Mars
 });
 ```
 
