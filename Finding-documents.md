@@ -41,7 +41,7 @@ db.findOne({ _id: 'id1' }, function (err, doc) {
 });
 ```
 
-#### Comparison operators ($lt, $lte, $gt, $gte, $in, $nin, $ne)
+#### Operators ($lt, $lte, $gt, $gte, $in, $nin, $ne, $exists)
 The syntax is `{ field: { $op: value } }` where `$op` is any comparison operator:  
 
 * `$lt`, `$lte`: less than, less than or equal
@@ -63,6 +63,12 @@ db.find({ planet: { $gt: 'Mercury' }}, function (err, docs) {
 // Using $in. $nin is used in the same way
 db.find({ planet: { $in: ['Earth', 'Jupiter'] }}, function (err, docs) {
   // docs contains Earth and Jupiter
+});
+
+// The same rules apply when you want to only find one document
+db.findOne({ _id: 'id1' }, function (err, doc) {
+  // doc is the document Mars
+  // If no document is found, doc is null
 });
 ```
 
