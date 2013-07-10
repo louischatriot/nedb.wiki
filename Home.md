@@ -12,3 +12,6 @@ It's a subset of MongoDB's API (the most used operations). The current API will 
 * <a href="https://github.com/louischatriot/nedb/wiki/Updating-documents">Updating documents</a>
 * <a href="https://github.com/louischatriot/nedb/wiki/Removing-documents">Removing documents</a>
 * <a href="https://github.com/louischatriot/nedb/wiki/Indexing">Indexing</a>
+
+## Change log
+If you wonder why something doesn't work as in the documentation, first thing to do is to check the <a href="https://github.com/louischatriot/nedb/wiki/Change-log">change log</a> to see if it is supported in your version.
