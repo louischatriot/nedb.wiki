@@ -2,6 +2,7 @@ The change log only begins at v0.7.14. I didn't feel the need to make one before
 
 #### v0.7.15
 * Added support for regular expression matching in basic querying
+* Added $regex operator to be able to use regular expressions along with other operators
 
 #### v0.7.14
 * CRUD functionality. Includes insert, find, findOne, update (with multi or single updates and upserts), remove (with multi or single removes)
