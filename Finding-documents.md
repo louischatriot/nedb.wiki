@@ -1,6 +1,9 @@
-Use `find` to look for multiple documents matching you query, or `findOne` to look for one specific document. You can select documents based on field equality or use comparison operators (`$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`). You can also use logical operators `$or`, `$and` and `$not`. See below for the syntax.
+Use `find` to look for multiple documents matching you query, or `findOne` to look for one specific document. You can select documents based on field equality, regular expression matching or use comparison operators (`$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`). You can also use logical operators `$or`, `$and` and `$not`. See below for the syntax.
+
+**Note:** when you need a regular expression, use basic querying (see below). MongoDB's `$regex` operator is not supported, but everything that can be done with it can be done more easily with basic querying.
 
 #### Basic querying
+Basic querying means are looking for documents whose fields match the ones you specify. You can use regular expression to match strings.
 
 ```javascript
 // Let's say our datastore contains the following collection
@@ -13,6 +16,11 @@ Use `find` to look for multiple documents matching you query, or `findOne` to lo
 db.find({ system: 'solar' }, function (err, docs) {
   // docs is an array containing documents Mars, Earth, Jupiter
   // If no document is found, docs is equal to []
+});
+
+// Finding all planets whose name contain the substring 'ar' using a regular expression
+db.find({ planet: /ar/ }, function (err, docs) {
+  // docs contains Mars and Earth
 });
 
 // Finding all inhabited planets in the solar system
@@ -48,6 +56,7 @@ The syntax is `{ field: { $op: value } }` where `$op` is any comparison operator
 * `$gt`, `$gte`: greater than, greater than or equal
 * `$in`: member of. `value` must be an array of values
 * `$ne`, `$nin`: not equal, not a member of
+* `$exists`: checks whether the document posses the property `field`. `value` should be true or false
 
 ```javascript
 // $lt, $lte, $gt and $gte work on numbers and strings
