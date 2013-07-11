@@ -1,6 +1,7 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
-
+#### v0.7.15
+* Added support for regular expression matching in basic querying
 
 #### v0.7.14
 * CRUD functionality. Includes insert, find, findOne, update (with multi or single updates and upserts), remove (with multi or single removes)
