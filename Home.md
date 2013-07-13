@@ -1,7 +1,7 @@
 **Embedded persistent database for Node.js, in pure Javascript, with no dependency** (except npm
 modules of course). The API is a subset of MongoDB's. You can use it as a persistent or an in-memory only datastore.
 
-Module name on npm is `nedb`.
+Module name on npm is `nedb`, and there is now a browser version.
 
 ## API
 It's a subset of MongoDB's API (the most used operations). The current API will not change, but I will add operations as they are needed. Summary of the API:  
