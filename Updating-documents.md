@@ -48,6 +48,12 @@ db.update({ planet: 'Mars' }, { $set: { "data.satellites": 2, "data.red": true }
   });
 });
 
+// Deleting a field
+db.update({ planet: 'Mars' }, { $unset: { planet: true } }, {}, function () {
+  // Now the document for Mars doesn't contain the planet field
+  // You can unset nested fields with the dot notation of course
+});
+
 // Upserting a document
 db.update({ planet: 'Pluton' }, { planet: 'Pluton', inhabited: false }, { upsert: true }, function (err, numReplaced, upsert) {
   // numReplaced = 1, upsert = true
