@@ -1,5 +1,10 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.8.6
+* Added `Datastore.count`
+* Added the `$unset` modifier
+* Minor fixes
+
 #### v0.8.0
 * Ported NeDB to the browser (still needs to be tested on all major browsers but it works fine on Chrome). In-memory only for now
 
