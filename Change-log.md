@@ -2,6 +2,7 @@ The change log only begins at v0.7.14. I didn't feel the need to make one before
 
 #### v0.8.8
 * Fixed various minor bugs
+* Made options argument to update and remove optional
 
 #### v0.8.6
 * Added `Datastore.count`
