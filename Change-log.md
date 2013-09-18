@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+### v0.8.9
+* Added the `$pull` array modifier
+
 #### v0.8.8
 * Fixed various minor bugs
 * Made options argument to update and remove optional
