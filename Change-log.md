@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.8.13
+* Fixed bug that could cause data loss when a process crash occured during a loadDatabase (it had never occured but that was a possible scenario)
+
 #### v0.8.11
 * Added ability to bulk-insert an array of documents
 
