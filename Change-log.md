@@ -1,5 +1,18 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.9.3
+* Fixed bug in persistence with Node Webkit apps that could cause an `EXDEV` error in some cases
+* Deprecated the `nodeWebkitAppName` option
+
+#### v0.9.2
+* Added `removeIndex` method
+* Added persistence for indexes
+
+#### v0.9.1
+* Added support for `$size` operator
+* Added support for querying inside arrays with dot notation
+* Added support for querying specific array items with `field.i` notation (i integer)
+
 #### v0.8.13
 * Fixed bug that could cause data loss when a process crash occured during a loadDatabase (it had never occured but that was a possible scenario)
 
