@@ -1,9 +1,13 @@
+### Finding documents
 Use `find` to look for multiple documents matching you query, or `findOne` to look for one specific document. You can select documents based on field equality or use comparison operators (`$lt`, `$lte`, `$gt`, `$gte`, `$in`, `$nin`, `$ne`). You can also use logical operators `$or`, `$and` and `$not`. See below for the syntax.
 
 You can use regular expressions in two ways: in basic querying in place of a string, or with the `$regex` operator.
 
+You can sort and paginate results using the cursor API (see below).
+
 #### Basic querying
 Basic querying means are looking for documents whose fields match the ones you specify. You can use regular expression to match strings.
+You can use the dot notation to navigate inside nested documents, arrays, arrays of subdocuments and to match a specific element of an array.
 
 ```javascript
 // Let's say our datastore contains the following collection
@@ -11,6 +15,7 @@ Basic querying means are looking for documents whose fields match the ones you s
 // { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true, humans: { genders: 2, eyes: true } }
 // { _id: 'id3', planet: 'Jupiter', system: 'solar', inhabited: false }
 // { _id: 'id4', planet: 'Omicron Persei 8', system: 'futurama', inhabited: true, humans: { genders: 7 } }
+// { _id: 'id5', completeData: { planets: [ { name: 'Earth', number: 3 }, { name: 'Mars', number: 2 }, { name: 'Pluton', number: 9 } ] } }
 
 // Finding all planets in the solar system
 db.find({ system: 'solar' }, function (err, docs) {
@@ -32,6 +37,21 @@ db.find({ system: 'solar', inhabited: true }, function (err, docs) {
 db.find({ "humans.genders": 2 }, function (err, docs) {
   // docs contains Earth
 });
+
+// Use the dot-notation to navigate arrays of subdocuments
+db.find({ "completeData.planets.name": "Mars" }, function (err, docs) {
+  // docs contains document 5
+});
+
+db.find({ "completeData.planets.name": "Jupiter" }, function (err, docs) {
+  // docs is empty
+});
+
+db.find({ "completeData.planets.0.name": "Earth" }, function (err, docs) {
+  // docs contains document 5
+  // If we had tested against "Mars" docs would be empty because we are matching against a specific array element
+});
+
 
 // You can also deep-compare objects. Don't confuse this with dot-notation!
 db.find({ humans: { genders: 2 } }, function (err, docs) {
@@ -87,9 +107,20 @@ db.find({ planet: { $regex: /ar/, $nin: ['Jupiter', 'Earth'] } }, function (err,
 ```
 
 #### Array fields
-When a field in a document is an array, NeDB tries the query on every element and there is a match if at least one element matches.
+When a field in a document is an array, NeDB first tries to see if there is an array-specific comparison function (for now there is only `$size`) being used
+and tries it first. If there isn't, the query is treated as a query on every element and there is a match if at least one element matches.
 
 ```javascript
+// Using an array-specific comparison function
+// Note: you can't use nested comparison functions, e.g. { $size: { $lt: 5 } } will throw an error
+db.find({ satellites: { $size: 2 } }, function (err, docs) {
+  // docs contains Mars
+});
+
+db.find({ satellites: { $size: 1 } }, function (err, docs) {
+  // docs is empty
+});
+
 // If a document's field is an array, matching it means matching any element of the array
 db.find({ satellites: 'Phobos' }, function (err, docs) {
   // docs contains Mars. Result would have been the same if query had been { satellites: 'Deimos' }
@@ -126,4 +157,28 @@ db.find({ $or: [{ planet: 'Earth' }, { planet: 'Mars' }], inhabited: true }, fun
   // docs contains Earth
 });
 
+```
+
+#### Sorting and paginating
+If you don't specify a callback to `find`, `findOne` or `count`, a `Cursor` object is returned. You can modify the cursor with `sort`, `skip` and `limit` and then execute it with `exec(callback)`.
+
+```javascript
+// Let's say the database contains these 4 documents
+// doc1 = { _id: 'id1', planet: 'Mars', system: 'solar', inhabited: false, satellites: ['Phobos', 'Deimos'] }
+// doc2 = { _id: 'id2', planet: 'Earth', system: 'solar', inhabited: true, humans: { genders: 2, eyes: true } }
+// doc3 = { _id: 'id3', planet: 'Jupiter', system: 'solar', inhabited: false }
+// doc4 = { _id: 'id4', planet: 'Omicron Persei 8', system: 'futurama', inhabited: true, humans: { genders: 7 } }
+
+// No query used means all results are returned (before the Cursor modifiers)
+db.find({}).sort({ planet: 1 }).skip(1).limit(2).exec(function (err, docs) {
+  // docs is [doc3, doc1]
+});
+
+// You can sort in reverse order like this
+db.find({ system: 'solar' }).sort({ planet: -1 }).exec(function (err, docs) {
+  // docs is [doc1, doc3, doc2]
+});
+
+// You can sort on one field, then another, and so on like this:
+db.find({}).sort({ firstField: 1, secondField: -1 }) ...   // You understand how this works!
 ```
