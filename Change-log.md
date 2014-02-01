@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.10.1
+* When performing an upsert, the upserted document is returned instead of `true`
+
 #### v0.10.0
 * Added Cursor API and ability to sort, skip, limit
 
