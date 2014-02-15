@@ -1,7 +1,10 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.10.4
+* Use async v0.2.10 so that NeDB works right away with browserify
+
 #### v0.10.3
-* Fixed executor bug preventing running operations after an exception was thrown from within a callback. Note that you shouldn't throw exceptions in an asynchronous code anyway.
+* Fixed executor bug preventing running operations after an exception was thrown from within a callback. Note that you shouldn't throw exceptions in an asynchronous code anyway
 
 #### v0.10.2
 * Added comparison operator `$where`
