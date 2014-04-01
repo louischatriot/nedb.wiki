@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.10.5
+* Fixed bug on multiple sort (thanks, @timshadel)
+
 #### v0.10.4
 * Use async v0.2.10 so that NeDB works right away with browserify
 
