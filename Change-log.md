@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.10.10
+* _id is guaranteed to be unique across one database. Before, there was an extremely low probability of collision (about one in a million for a datastore with 1e12 documents)
+
 #### v0.10.9
 * Updated `binary-search-tree` to latest version
 * Added support for projections
