@@ -1,5 +1,9 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v0.11.1
+* Fixed bug on `$ne` operator, with undefined, null or false
+* Replaced all use of `chai.should` by `chai.assert` in the browser tests as `chai.should` doesn't work on Internet Explorer 9
+
 #### v0.11.0
 * Implemented persistence for the browser version. Should work on all browsers NeDB works on (IE9+, Chrome, Firefox, Opera)
 
