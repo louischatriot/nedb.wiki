@@ -1,5 +1,11 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+## v1
+After 18 months, finally releasing NeDB version 1! No real bug reported on either the Nodejs or browser versions for the past 2 months, NeDB works in all environments including Tessel, is used by some major projects (looking at you Popcorn Time) and the feature set is what you would expect from a full pure JS database.
+
+#### v0.11.2
+* Fixed small bug where you couldn't set a document's _id to 0
+
 #### v0.11.1
 * Fixed bug on `$ne` operator, with undefined, null or false
 * Replaced all use of `chai.should` by `chai.assert` in the browser tests as `chai.should` doesn't work on Internet Explorer 9
