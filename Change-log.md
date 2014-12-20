@@ -1,5 +1,9 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.0.1
+* Fixed minor deep copying bug where arrays would not get deep copied
+* Fixed upsert behavior with find queries with operators to match MongoDB
+
 ## v1
 After 18 months, finally releasing NeDB version 1! No real bug reported on either the Nodejs or browser versions for the past 2 months, NeDB works in all environments including Tessel, is used by some major projects (looking at you Popcorn Time) and the feature set is what you would expect from a full pure JS database.
 
