@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.0.2
+* Fixed minor bug where an upsert with a badly formatted update query would throw an error, not a standard error in the callback
+
 #### v1.0.1
 * Fixed minor deep copying bug where arrays would not get deep copied
 * Fixed upsert behavior with find queries with operators to match MongoDB
