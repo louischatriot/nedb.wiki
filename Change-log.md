@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.1.0
+* Created serialization hooks, see https://github.com/louischatriot/nedb#creatingloading-a-database
+
 #### v1.0.2
 * Fixed minor bug where an upsert with a badly formatted update query would throw an error, not a standard error in the callback
 
