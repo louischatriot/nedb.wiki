@@ -1,5 +1,9 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.1.1
+* NeDB won't start if one hook is declared but not the other, or if they're not reverse of one another to prevent dataloss
+* NeDB won't start if too much data is detected as corrupt, threshold can be defined by user
+
 #### v1.1.0
 * Created serialization hooks, see https://github.com/louischatriot/nedb#creatingloading-a-database
 
