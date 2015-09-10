@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.1.4
+* Updated package mkdirp to enable use of nedb in strict mode
+
 #### v1.1.3
 * Fixed bugs in Safari caused by number field names
 
