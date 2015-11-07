@@ -1,5 +1,9 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.3
+* Added document timestamping
+* Fixed rare bug causing side effects on user data
+
 #### v1.2.1
 * Fix issue with $in queries that would return multiple times the same documents if the $in field is indexed
 
