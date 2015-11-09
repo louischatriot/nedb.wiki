@@ -2,7 +2,7 @@ The change log only begins at v0.7.14. I didn't feel the need to make one before
 
 #### v1.4
 * Don't use crash safe file write on the browser to increase storage limit twofold
-* Use `localforage` to store data, selects the best method available (IndexedDB, WebSQL or localStorage)
+* Use `localforage` to store data, selects the best method available (IndexedDB, WebSQL or localStorage). **WARNING:** this is NOT back-compatible with the previous method. Do not upgrade before a back-compatible version is out.
 
 #### v1.3
 * Added document timestamping
