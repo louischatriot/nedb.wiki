@@ -2,7 +2,7 @@ The change log only begins at v0.7.14. I didn't feel the need to make one before
 
 #### v1.4
 * Don't use crash safe file write on the browser to increase storage limit twofold
-* Use `localforage` to store data, selects the best method available (IndexedDB, WebSQL or localStorage). **WARNING:** this is NOT back-compatible with the previous method. Do not upgrade before a back-compatible version is out.
+* Use `localforage` to store data, selects the best method available (IndexedDB, WebSQL or localStorage). In most cases that means a lot of data can be stored, typically in hundreds of MB. **WARNING**: the storage system changed between v1.3 and v1.4 and is NOT back-compatible! Your application needs to resync client-side when you upgrade NeDB.
 
 #### v1.3
 * Added document timestamping
