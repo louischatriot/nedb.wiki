@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.4.1
+* Flush data to disk whenever datafile is compacted to ensure no data loss possible in case of a server crash.
+
 #### v1.4
 * Don't use crash safe file write on the browser to increase storage limit twofold
 * Use `localforage` to store data, selects the best method available (IndexedDB, WebSQL or localStorage). In most cases that means a lot of data can be stored, typically in hundreds of MB. **WARNING**: the storage system changed between v1.3 and v1.4 and is NOT back-compatible! Your application needs to resync client-side when you upgrade NeDB.
