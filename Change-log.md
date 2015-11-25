@@ -1,6 +1,6 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
-#### v1.4.1
+#### v1.5
 * Flush data to disk whenever datafile is compacted to ensure no data loss possible in case of a server crash.
 
 #### v1.4
