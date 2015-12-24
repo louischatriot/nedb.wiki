@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.5.1
+* Throw and use Error objects as errors instead of plain Javascript strings or objects, to provide more information to consumers (in particular `err.stack`).
+
 #### v1.5
 * Flush data to disk whenever datafile is compacted to ensure no data loss possible in case of a server crash.
 
