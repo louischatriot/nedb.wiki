@@ -1,5 +1,9 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.6.0
+* Use instances of Error instead of plain objects as errors given to callbacks (helps with debugging as it gives the whole stack with `err.stack`)
+* Lots of housekeeping!
+
 #### v1.5.1
 * Throw and use Error objects as errors instead of plain Javascript strings or objects, to provide more information to consumers (in particular `err.stack`).
 
