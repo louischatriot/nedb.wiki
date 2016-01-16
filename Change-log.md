@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.6.1
+* Support for custom string comparison functions, for international datastores (JavaScript's built-in function does not play nice with accented letters in particular).
+
 #### v1.6.0
 * Lots of housekeeping!
 
