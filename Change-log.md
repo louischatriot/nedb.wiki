@@ -1,5 +1,8 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.7.2
+* Support for `$slice` operator in cunjunction with `$push` and `$each`
+
 #### v1.7.1
 * Support for TTL indexes able to expire  and remove documents after a given period of time
 
