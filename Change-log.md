@@ -1,10 +1,10 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
 #### v1.7.4
-* Support for `$min` and `$max` operators
+* Support for `$min` and `$max` update operators
 
 #### v1.7.3
-* Support for `$elemMatch` operator
+* Support for `$elemMatch` find operator
 
 #### v1.7.2
 * Support for `$slice` operator in cunjunction with `$push` and `$each`
