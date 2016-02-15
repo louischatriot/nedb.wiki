@@ -1,6 +1,6 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
-#### v1.8.0
+#### v1.8
 * If `false/undefined/null` is passed as callback to CRUD functions, the executor doesn't get stuck anymore.
 * Timestamped databases now keep `createdAt` after an update that's a complete document replacement.
 * Fixed edge behavior where in updates `false/undefined/null` fields were treated as non-existent fields and replaced by a nested object when dot-notation was followed. For example for the document `{ nested: false }` and the update query `{ $set: { 'nested.really': 42 } }`, NeDB was wronlgy returning `{ nested: { really: 42 } }` and now returns `{ nested: false }`.
