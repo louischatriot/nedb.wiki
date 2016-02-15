@@ -1,5 +1,21 @@
 The change log only begins at v0.7.14. I didn't feel the need to make one before but now there are more and more users wondering why they can't use functionality X when it's only a version problem.
 
+#### v1.8
+* If `false/undefined/null` is passed as callback to CRUD functions, the executor doesn't get stuck anymore.
+* Timestamped databases now keep `createdAt` after an update that's a complete document replacement.
+* Fixed edge behavior where in updates `false/undefined/null` fields were treated as non-existent fields and replaced by a nested object when dot-notation was followed. For example for the document `{ nested: false }` and the update query `{ $set: { 'nested.really': 42 } }`, NeDB was wronlgy returning `{ nested: { really: 42 } }` and now returns `{ nested: false }`.
+* Fixed edge behavior where in updated nested objects were created on the fly while following dot notation for `$unset` modifier. For example for the document `{ hello: 'world' }` and the query `{ $unset: { 'nested.really': true } }`, NeDB was wrongly returning `{ hello: 'world', nested: {} }` and now returns `{ hello: 'world' }`.
+* Projection work with embedded documents and dot notation.
+* **BREAKING** update callback signature is now coherent in all cases.
+  * v1.8 and onwards signature: `(err, numAffected, affectedDocuments, upsert)`
+    * For an upsert, `affectedDocuments` contains the inserted document and the `upsert` flag is set to `true`.
+    * For a standard update with `returnUpdatedDocs` flag set to `false`, `affectedDocuments` is not set.
+    * For a standard update with `returnUpdatedDocs` flag set to `true` and `multi` to `false`, `affectedDocuments` is the updated document.
+    * For a standard update with `returnUpdatedDocs` flag set to `true` and `multi` to `true`, `affectedDocuments` is the array of updated documents.
+  * v1.7.4 and prior signature: `(err, numAffected, affectedDocuments)`
+    * For an upsert, `affectedDocuments` is the inserted document and no `upsert` flag is set.
+    * For a standard update with `returnUpdatedDocs` set to `true` the array of updated documents is returned, even if `multi` is `false`.
+
 #### v1.7.4
 * Support for `$min` and `$max` update operators
 
