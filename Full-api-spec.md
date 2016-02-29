@@ -37,7 +37,7 @@
 }
 </style>
 <div class="docApiDiv">
-<h1>Full api</h1>
+<h1>Full api-spec</h1>
 <h2>(as of commit https://github.com/louischatriot/nedb/tree/08f37b9cc21a357f7d39c2533f696fea751cda8f on Feb 15, 2016)</h2>
 <div class="docApiSectionDiv" id="toc"><h1>table of contents</h1><ul>
 
