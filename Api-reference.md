@@ -1,4 +1,3 @@
-
 <style>
 .docApiDiv {
     font-family: Helvetical Neue, Helvetica, Arial, sans-serif;
